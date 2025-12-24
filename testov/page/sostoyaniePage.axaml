@@ -1,0 +1,28 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:data="using:testov.Data"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:CompileBindings="False"
+             x:Class="testov.sostoyaniePage">
+	
+	<Grid RowDefinitions="Auto, *">
+		<!-- Верхняя панель с кнопкой перехода -->
+		<StackPanel Grid.Row="0" Orientation="Horizontal" Margin="10">
+			<Button Content="← К списку продуктов" Click="Back_Click" />
+			<TextBlock Text="Справочник состояний" VerticalAlignment="Center" Margin="20,0" FontWeight="Bold"/>
+		</StackPanel>
+
+		<!-- Таблица состояний -->
+		<DataGrid Grid.Row="1" x:Name="SostGrid" 
+		          IsReadOnly="True" 
+		          AutoGenerateColumns="False" 
+		          Margin="10">
+			<DataGrid.Columns>
+				<DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50"/>
+				<DataGridTextColumn Header="Наименование" Binding="{Binding Name}" Width="*"/>
+			</DataGrid.Columns>
+		</DataGrid>
+	</Grid>
+</UserControl>

@@ -1,0 +1,16 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="testov.login"
+    WindowStartupLocation="CenterScreen" CanResize="False">
+<StackPanel Spacing="10" Margin="20">
+	<TextBlock Text="Имя пользователя:"/>
+	<TextBox x:Name="NameTextBox"/>
+	<TextBlock Text="Пароль:"/>
+	<TextBox x:Name="PasswordBox" PasswordChar="*"/>
+	<TextBlock x:Name="ErrorTextBlock" Foreground="Red"/>
+	<Button x:Name="LoginButton" Content="Войти" Click="LoginButton_Click"/>
+	</StackPanel>
+</Window>

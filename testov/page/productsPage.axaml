@@ -1,0 +1,47 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:data="using:testov.Data"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:CompileBindings="False" 
+             x:Class="testov.productsPage">
+<Grid RowDefinitions="Auto, *, Auto">
+    <!-- Поиск и Фильтр -->
+    <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="10" Margin="10">
+    <TextBox x:Name="SearchBox" Width="150" Watermark="Поиск..." TextChanged="FilterTextChanged"/>
+    <Button Content="Состояния" Click="Sost_Click" Margin="10"/>
+    <ComboBox x:Name="CatCombo" Width="150" SelectionChanged="FilterSelectionChanged">
+        <ComboBox.ItemTemplate>
+            <DataTemplate x:DataType="data:Sostoyanie">
+                <TextBlock Text="{Binding Name}"/>
+            </DataTemplate>
+        </ComboBox.ItemTemplate>
+    </ComboBox>
+    <ComboBox x:Name="SortCombo" Width="150" SelectionChanged="FilterSelectionChanged"/>
+</StackPanel>
+
+<DataGrid Grid.Row="1" x:Name="DataGrid" IsReadOnly="True" AutoGenerateColumns="False" 
+          x:DataType="data:Product">
+    <DataGrid.Columns>
+        <DataGridTextColumn Header="Название" Binding="{Binding Name}" Width="*"/>
+        <DataGridTextColumn Header="Цена" Binding="{Binding Cost}"/>
+        <!-- Исправлено: привязка к Названию состояния через навигационное свойство -->
+        <DataGridTextColumn Header="Состояние" Binding="{Binding IdSostoyanieNavigation.Name}"/>
+        
+        <DataGridTemplateColumn Header="Действия">
+            <DataTemplate x:DataType="data:Product">
+                <StackPanel Orientation="Horizontal">
+                    <Button Content="✎" Click="Edit_Click" Tag="{Binding}"/>
+                    <Button Content="🗑" Click="Delete_Click" Tag="{Binding}"/>
+                </StackPanel>
+            </DataTemplate>
+        </DataGridTemplateColumn>
+    </DataGrid.Columns>
+</DataGrid>
+
+    <Button Grid.Row="2" Content="Добавить" Click="Add_Click" Margin="10"/>
+</Grid>
+</UserControl>
+
+
